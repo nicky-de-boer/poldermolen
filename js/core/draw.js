@@ -574,6 +574,30 @@
     ctx.restore();
   };
 
+  // Winch wheel (kruirad) on a post; (x, y) = foot of the post.
+  D.winch = function (ctx, x, y, angle) {
+    ctx.fillStyle = '#8a5a32';
+    ctx.fillRect(x - 6, y - 70, 12, 70);
+    ctx.save();
+    ctx.translate(x, y - 70);
+    ctx.rotate(angle || 0);
+    ctx.strokeStyle = '#9a6b3f';
+    ctx.lineWidth = 7;
+    D.circle(ctx, 0, 0, 40);
+    ctx.stroke();
+    ctx.lineWidth = 4;
+    for (let i = 0; i < 8; i++) {
+      ctx.rotate(Math.PI / 4);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -40);
+      ctx.stroke();
+      D.circle(ctx, 0, -47, 5, '#c58b4f');
+    }
+    ctx.restore();
+    D.circle(ctx, x, y - 70, 8, '#5e3e20');
+  };
+
   // ---------- village & countryside ----------
 
   // Dutch house with a stepped gable. (x, y) = bottom-left.
@@ -978,6 +1002,14 @@
         break;
       case 'chicken':
         D.chicken(ctx, 2, 18, 1, 0, false);
+        break;
+      case 'rain':
+        D.cloud(ctx, -20, -6, 0.42, '#9aa5b1');
+        ctx.strokeStyle = '#1e88e5';
+        ctx.lineWidth = 3;
+        [-12, 0, 12].forEach(function (dx) {
+          ctx.beginPath(); ctx.moveTo(dx + 2, 8); ctx.lineTo(dx - 2, 20); ctx.stroke();
+        });
         break;
       case 'compass':
         D.compass(ctx, 0, 0, 21, -0.6, 0.5, false, 0, 0);

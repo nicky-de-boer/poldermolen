@@ -191,8 +191,6 @@
 
     function drawWheel(ctx) {
       const x = WHEEL_X, y = GROUND - 70;
-      ctx.fillStyle = '#8a5a32';
-      ctx.fillRect(x - 6, y, 12, 70);
       // rope / chain up to the cap
       ctx.strokeStyle = '#6d4520';
       ctx.lineWidth = 3;
@@ -200,24 +198,7 @@
       ctx.moveTo(x, y - 40);
       ctx.quadraticCurveTo(x - 60, HUB_Y + 40, MILL.x + 34, HUB_Y - 6);
       ctx.stroke();
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(wheelAngle);
-      ctx.strokeStyle = '#9a6b3f';
-      ctx.lineWidth = 7;
-      D.circle(ctx, 0, 0, 40);
-      ctx.stroke();
-      ctx.lineWidth = 4;
-      for (let i = 0; i < 8; i++) {
-        ctx.rotate(Math.PI / 4);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -40);
-        ctx.stroke();
-        D.circle(ctx, 0, -47, 5, '#c58b4f');
-      }
-      ctx.restore();
-      D.circle(ctx, x, y, 8, '#5e3e20');
+      D.winch(ctx, x, GROUND, wheelAngle);
       ui.text(ctx, 'Kruirad', x, GROUND + 24, { size: 18, color: '#fff', stroke: 'rgba(0,0,0,0.35)', strokeWidth: 4 });
     }
 
