@@ -251,7 +251,7 @@
   // ---------- the windmill ----------
 
   // Classic Dutch polder mill, base center at (x, y). About 460px tall at scale 1.
-  // o: { scale, angle, cloth:[4 bools], sailsMissing:[indexes], doorBroken, stairsBroken, capColor, brake }
+  // o: { scale, angle, turn, cloth:[4 bools], sailsMissing:[indexes], doorBroken, stairsBroken, capColor, brake }
   D.windmill = function (ctx, x, y, o) {
     o = o || {};
     const s = o.scale || 1;
@@ -367,9 +367,10 @@
       D.circle(ctx, 70, -118, 6, '#5e3e20');
     }
 
-    // sails
+    // sails (o.turn = cap turned away from the viewer, drawn foreshortened)
     ctx.save();
-    ctx.translate(0, -262);
+    ctx.translate(Math.sin(o.turn || 0) * 18, -262);
+    if (o.turn) ctx.scale(Math.max(0.14, Math.abs(Math.cos(o.turn))), 1);
     ctx.rotate(o.angle || 0);
     const cloth = o.cloth || [];
     const missing = o.sailsMissing || [];
@@ -441,6 +442,136 @@
     ctx.strokeRect(-5, -206, 10, 206);
     ctx.fillStyle = '#b03a2e';
     ctx.fillRect(-5, -206, 10, 14);
+  };
+
+  // ---------- wind ----------
+  // Directions are seen from above: angle 0 = towards the viewer,
+  // as a vector (sin a, cos a) with 'cos' pointing down on the compass.
+
+  D.dirPoint = function (cx, cy, a, r) {
+    return { x: cx + Math.sin(a) * r, y: cy + Math.cos(a) * r };
+  };
+
+  // Compass ("windroos"): the mill from above plus where the wind comes from.
+  // turnHint: -1/1 draws a curved arrow showing which way to turn.
+  D.compass = function (ctx, cx, cy, r, wind, cap, ok, t, turnHint) {
+    D.circle(ctx, cx, cy + 4, r, 'rgba(0,0,0,0.18)');
+    D.circle(ctx, cx, cy, r, ok ? '#e3f7d9' : '#e6f4ff');
+    ctx.strokeStyle = ok ? '#43a047' : '#2c3e75';
+    ctx.lineWidth = ok ? 6 : 4;
+    ctx.stroke();
+    // little ticks
+    ctx.strokeStyle = 'rgba(44,62,117,0.3)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      const p1 = D.dirPoint(cx, cy, a, r - 8), p2 = D.dirPoint(cx, cy, a, r - 2);
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+    }
+    // wind: blowing cloud at the edge with an arrow to the middle
+    const src = D.dirPoint(cx, cy, wind, r * 0.78);
+    const tip = D.dirPoint(cx, cy, wind, r * 0.32);
+    ctx.strokeStyle = '#1e88e5';
+    ctx.lineWidth = r * 0.1;
+    ctx.lineCap = 'round';
+    for (let k = -1; k <= 1; k++) {
+      const off = k * r * 0.13;
+      const ox = Math.cos(wind) * off, oy = -Math.sin(wind) * off;
+      const shift = ((t || 0) * 0.8 + k * 0.3) % 1;
+      const a1 = M.lerp(0.75, 0.35, shift), a2 = Math.max(0.3, a1 - 0.22);
+      const q1 = D.dirPoint(cx, cy, wind, r * a1), q2 = D.dirPoint(cx, cy, wind, r * a2);
+      ctx.globalAlpha = 1 - shift * 0.7;
+      ctx.beginPath(); ctx.moveTo(q1.x + ox, q1.y + oy); ctx.lineTo(q2.x + ox, q2.y + oy); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // arrow head
+    const ah = r * 0.16;
+    const back = D.dirPoint(cx, cy, wind, r * 0.32 + ah);
+    const nx = Math.cos(wind) * ah * 0.7, ny = -Math.sin(wind) * ah * 0.7;
+    ctx.fillStyle = '#1e88e5';
+    ctx.beginPath();
+    ctx.moveTo(tip.x, tip.y);
+    ctx.lineTo(back.x + nx, back.y + ny);
+    ctx.lineTo(back.x - nx, back.y - ny);
+    ctx.fill();
+    const cs = r * 0.0048;
+    D.cloud(ctx, src.x - 43 * cs, src.y + 4 * cs, cs, '#ffffff');
+    D.circle(ctx, src.x - 8 * cs, src.y, 4 * cs, '#2c3e75');
+    D.circle(ctx, src.x + 10 * cs, src.y, 4 * cs, '#2c3e75');
+
+    // the mill from above: round body, sails as a bar, red nose towards 'cap'
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-cap);
+    // red nose arrow (where the sails face)
+    ctx.fillStyle = '#e53935';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.1, 0);
+    ctx.lineTo(-r * 0.1, r * 0.4);
+    ctx.lineTo(-r * 0.2, r * 0.4);
+    ctx.lineTo(0, r * 0.62);
+    ctx.lineTo(r * 0.2, r * 0.4);
+    ctx.lineTo(r * 0.1, r * 0.4);
+    ctx.lineTo(r * 0.1, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#efe6d2';
+    ctx.strokeStyle = '#7a5c3a';
+    ctx.fillRect(-r * 0.6, r * 0.16, r * 1.2, r * 0.09);
+    ctx.strokeRect(-r * 0.6, r * 0.16, r * 1.2, r * 0.09);
+    D.circle(ctx, 0, 0, r * 0.2, '#7d6a4b');
+    ctx.strokeStyle = '#4e3f2a';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    if (ok) D.icon(ctx, 'check', cx + r * 0.72, cy - r * 0.72, r * 0.5);
+
+    // which way to turn
+    if (turnHint) {
+      ctx.strokeStyle = '#ff9800';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      const start = -Math.PI / 2 - 0.5, end = -Math.PI / 2 + 0.5;
+      ctx.arc(cx, cy, r + 14, start, end);
+      ctx.stroke();
+      const ea = turnHint > 0 ? end : start;
+      const ex = cx + Math.cos(ea) * (r + 14), ey = cy + Math.sin(ea) * (r + 14);
+      const dir = turnHint > 0 ? 1 : -1;
+      ctx.fillStyle = '#ff9800';
+      ctx.beginPath();
+      ctx.moveTo(ex + dir * 10, ey + 2);
+      ctx.lineTo(ex - 4, ey - 9);
+      ctx.lineTo(ex - 4, ey + 11);
+      ctx.fill();
+    }
+  };
+
+  // Weather vane on a pole: the arrow points towards where the wind comes from.
+  D.windvane = function (ctx, x, y, wind, t) {
+    ctx.fillStyle = '#5f6b7a';
+    ctx.fillRect(x - 4, y - 150, 8, 150);
+    D.circle(ctx, x, y - 154, 7, '#ffc928');
+    const sx = Math.sin(wind);
+    const wob = Math.sin((t || 0) * 5) * 0.04;
+    ctx.save();
+    ctx.translate(x, y - 168);
+    ctx.scale(Math.abs(sx) < 0.15 ? 0.15 * (sx < 0 ? -1 : 1) : sx + wob, 1);
+    // arrow pointing to +x (towards the wind source when scaled)
+    ctx.fillStyle = '#2c3e75';
+    ctx.fillRect(-60, -3, 100, 6);
+    ctx.beginPath();
+    ctx.moveTo(56, 0); ctx.lineTo(36, -14); ctx.lineTo(36, 14);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-60, 0); ctx.lineTo(-76, -18); ctx.lineTo(-48, -18); ctx.lineTo(-36, 0);
+    ctx.lineTo(-48, 18); ctx.lineTo(-76, 18);
+    ctx.closePath();
+    D.fillStroke(ctx, '#e53935', '#8e1f1c', 2);
+    ctx.restore();
   };
 
   // ---------- village & countryside ----------
@@ -847,6 +978,20 @@
         break;
       case 'chicken':
         D.chicken(ctx, 2, 18, 1, 0, false);
+        break;
+      case 'compass':
+        D.compass(ctx, 0, 0, 21, -0.6, 0.5, false, 0, 0);
+        break;
+      case 'brake':
+        ctx.fillStyle = '#8a5a32';
+        ctx.fillRect(-14, -8, 8, 30);
+        ctx.strokeStyle = '#c0392b';
+        ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(-10, -6); ctx.lineTo(18, -20); ctx.stroke();
+        ctx.strokeStyle = '#6d4520';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(18, -20); ctx.lineTo(20, 20); ctx.stroke();
+        D.circle(ctx, -10, -6, 4, '#5e3e20');
         break;
       case 'mill':
         D.windmill(ctx, 0, 22, { scale: 0.1 });
