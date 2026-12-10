@@ -22,7 +22,7 @@ In menu's kies je met de pijltjes en spatie, of je tikt gewoon op een knop.
 ### Levels
 
 1. **Naar de molen** (klaar): loop door het dorp en de polder, pak de sleutel, de hamer en het oliekannetje, en spring over plassen en kippen.
-2. **Molen repareren** (binnenkort): verzamel planken en zeildoek en maak de deur, de trap en de wiek weer heel.
+2. **Molen repareren** (klaar): loop over het erf, verzamel planken en zeildoek en maak de trap, de deur en de gevallen wiek weer heel.
 3. **Molen klaarmaken** (binnenkort): leg de zeilen op de wieken, zet de kap in de wind (kruien) en haal de vang eraf.
 4. **Water wegpompen** (binnenkort): houd het water onder de dijk tot de regen stopt.
 
@@ -54,6 +54,7 @@ js/screens/start.js     startscherm (kies jongen of meisje)
 js/screens/levelselect.js  levelkaart
 js/screens/level.js     uitleg, spelen en "goed gedaan" per level
 js/levels/level1-walk.js   level 1: naar de molen
+js/levels/level2-repair.js level 2: molen repareren
 ```
 
 De scripts zijn gewone `<script>`-bestanden (geen ES-modules), zodat het spel ook werkt als je `index.html` direct vanaf je computer opent.

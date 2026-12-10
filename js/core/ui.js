@@ -155,19 +155,19 @@
     hint.t += dt;
     if (hint.t > hint.dur) { hint = null; return; }
     const a = Math.min(1, hint.t * 5, (hint.dur - hint.t) * 3);
-    const size = 26;
-    const lines = ui.wrap(ctx, hint.text, 600, size);
+    const size = 24;
+    const lines = ui.wrap(ctx, hint.text, 520, size);
     let w = 0;
     ctx.font = M.font(size);
     lines.forEach(function (l) { w = Math.max(w, ctx.measureText(l).width); });
-    const pw = w + 110, ph = lines.length * size * 1.3 + 34;
+    const pw = w + 100, ph = lines.length * size * 1.3 + 28;
     const x = (M.W - pw) / 2, y = 92 - (1 - a) * 20;
     ctx.save();
     ctx.globalAlpha = a;
     ui.panel(ctx, x, y, pw, ph, { fill: '#fff7c2', stroke: '#e0a800', radius: 22 });
-    D.icon(ctx, 'bulb', x + 44, y + ph / 2, 46);
+    D.icon(ctx, 'bulb', x + 40, y + ph / 2, 42);
     lines.forEach(function (l, i) {
-      ui.text(ctx, l, x + 82, y + 17 + i * size * 1.3, { size: size, align: 'left', baseline: 'top', color: '#5a3a00' });
+      ui.text(ctx, l, x + 74, y + 15 + i * size * 1.3, { size: size, align: 'left', baseline: 'top', color: '#5a3a00' });
     });
     ctx.restore();
   };
