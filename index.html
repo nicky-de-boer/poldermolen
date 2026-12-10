@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#7ec8f2">
+  <title>Ik word molenaar!</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="game" width="960" height="540" aria-label="Spel: Ik word molenaar!"></canvas>
+  </main>
+
+  <!-- On-screen buttons, only shown on touch screens -->
+  <div id="touch" aria-hidden="true">
+    <div class="pad">
+      <button class="tbtn up" data-key="up">▲</button>
+      <button class="tbtn left" data-key="left">◀</button>
+      <button class="tbtn right" data-key="right">▶</button>
+      <button class="tbtn down" data-key="down">▼</button>
+    </div>
+    <button class="tbtn action" data-key="action">✋</button>
+  </div>
+
+  <div id="rotate-hint">Draai je scherm een kwartslag voor het beste spel ↻</div>
+
+  <noscript>Zet JavaScript aan om het spel te spelen.</noscript>
+
+  <!-- Plain scripts (no modules) so the game also works when opening index.html directly -->
+  <script src="js/core/config.js"></script>
+  <script src="js/core/save.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/input.js"></script>
+  <script src="js/core/draw.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/game.js"></script>
+  <script src="js/screens/start.js"></script>
+  <script src="js/screens/levelselect.js"></script>
+  <script src="js/screens/level.js"></script>
+  <script src="js/levels/level1-walk.js"></script>
+  <script>Molen.boot();</script>
+</body>
+</html>

@@ -1,1 +1,75 @@
-# poldermolen
+# Ik word molenaar! 🌬️
+
+Een vrolijke browsergame voor kinderen vanaf ongeveer 6 jaar. Je speelt een jongen of meisje die molenaar wil worden: je loopt naar de oude molen, repareert hem, maakt hem klaar om te draaien en houdt daarna de polder droog.
+
+Alle tekst in het spel is Nederlands. Alles wordt getekend met code (Canvas), dus er zijn geen afbeeldingen, frameworks of een build-stap nodig.
+
+## Spelen
+
+Open `index.html` in een browser (dubbelklikken is genoeg). Je voortgang wordt in de browser bewaard (localStorage), zodat je later verder kunt waar je gebleven was.
+
+### Besturing
+
+| Wat           | Toetsenbord            | Tablet / telefoon        |
+|---------------|------------------------|--------------------------|
+| Lopen         | ← → ↑ ↓ of W A S D     | pijlknoppen links onderin |
+| Actie / springen | spatie (of Enter)   | ronde knop ✋ rechts onderin |
+| Terug naar kaart | Esc                 | huisje linksboven        |
+| Geluid aan/uit | M                     | luidspreker rechtsboven  |
+
+In menu's kies je met de pijltjes en spatie, of je tikt gewoon op een knop.
+
+### Levels
+
+1. **Naar de molen** (klaar): loop door het dorp en de polder, pak de sleutel, de hamer en het oliekannetje, en spring over plassen en kippen.
+2. **Molen repareren** (binnenkort): verzamel planken en zeildoek en maak de deur, de trap en de wiek weer heel.
+3. **Molen klaarmaken** (binnenkort): leg de zeilen op de wieken, zet de kap in de wind (kruien) en haal de vang eraf.
+4. **Water wegpompen** (binnenkort): houd het water onder de dijk tot de regen stopt.
+
+Er is geen "game over": gaat er iets mis, dan krijg je een hint en probeer je het gewoon opnieuw.
+
+## Publiceren via GitHub Pages
+
+1. Zet de code op GitHub (in de branch die je wilt publiceren, bijvoorbeeld `main`).
+2. Ga in je repository naar **Settings → Pages**.
+3. Kies bij **Build and deployment → Source** voor **Deploy from a branch**.
+4. Kies bij **Branch** je branch (bijv. `main`) en de map **`/ (root)`**, en klik op **Save**.
+5. Wacht een minuutje. Het spel staat dan op `https://<jouw-gebruikersnaam>.github.io/<repository-naam>/`.
+
+Het bestand `.nojekyll` zorgt ervoor dat GitHub de bestanden precies zo serveert als ze in de repository staan.
+
+## Bestanden
+
+```
+index.html              pagina met canvas en schermknoppen
+css/style.css           layout en touch-knoppen
+js/core/config.js       gedeelde namespace (Molen) en constanten
+js/core/save.js         voortgang opslaan in localStorage
+js/core/audio.js        geluidjes via WebAudio
+js/core/input.js        toetsenbord, touch-knoppen en tikken
+js/core/draw.js         tekenfuncties: kind, molen, huizen, dieren, pictogrammen
+js/core/ui.js           teksten, knoppen, menu's, hints, confetti
+js/core/game.js         game loop, schalen van het canvas, schermwissels
+js/screens/start.js     startscherm (kies jongen of meisje)
+js/screens/levelselect.js  levelkaart
+js/screens/level.js     uitleg, spelen en "goed gedaan" per level
+js/levels/level1-walk.js   level 1: naar de molen
+```
+
+De scripts zijn gewone `<script>`-bestanden (geen ES-modules), zodat het spel ook werkt als je `index.html` direct vanaf je computer opent.
+
+### Een level toevoegen
+
+Maak een bestand in `js/levels/`, laad het in `index.html` en registreer het:
+
+```js
+Molen.registerLevel(2, {
+  title: 'Molen repareren',
+  intro: [{ icon: 'plank', text: 'Verzamel planken.' }],
+  doneText: 'De molen is weer heel!',
+  create: function (api) {
+    // api.complete(), api.hint(tekst), api.sound(naam), api.character
+    return { update: function (dt) {}, draw: function (ctx) {} };
+  }
+});
+```
