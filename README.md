@@ -28,6 +28,17 @@ In menu's kies je met de pijltjes en spatie, of je tikt gewoon op een knop.
 
 Er is geen "game over": gaat er iets mis, dan krijg je een hint en probeer je het gewoon opnieuw. Komt in level 4 het water te hoog, dan zakt het weer een stuk en duurt de regen iets langer.
 
+## Als app op je telefoon of tablet
+
+Het spel is een installeerbare web-app (PWA): met een eigen icoon, op volledig scherm, en na één keer openen werkt het ook zonder internet.
+
+- **iPhone/iPad (Safari):** open de spelpagina, tik op de deelknop (vierkantje met pijl omhoog) en kies **Zet op beginscherm**.
+- **Android (Chrome):** open de spelpagina en tik op **App installeren** (of menu ⋮ → **Toevoegen aan startscherm**).
+
+Dit werkt via GitHub Pages (https), niet als je `index.html` direct vanaf je computer opent.
+
+**Nieuwe versie publiceren?** Verhoog dan `VERSION` bovenin `sw.js` (bijv. `molenaar-v2`). Anders blijven telefoons de oude, opgeslagen versie gebruiken. Voeg je een bestand toe, zet het dan ook in de lijst `FILES` in `sw.js`.
+
 ## Publiceren via GitHub Pages
 
 1. Zet de code op GitHub (in de branch die je wilt publiceren, bijvoorbeeld `main`).
@@ -42,6 +53,9 @@ Het bestand `.nojekyll` zorgt ervoor dat GitHub de bestanden precies zo serveert
 
 ```
 index.html              pagina met canvas en schermknoppen
+manifest.webmanifest    app-gegevens: naam, icoon, volledig scherm
+sw.js                   service worker: spel offline beschikbaar
+icons/                  app-iconen
 css/style.css           layout en touch-knoppen
 js/core/config.js       gedeelde namespace (Molen) en constanten
 js/core/save.js         voortgang opslaan in localStorage
