@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#7ec8f2">
   <title>Ik word molenaar!</title>
   <meta name="claude:search" content="Een vrolijke Nederlandstalige browsergame voor kinderen over een jongen of meisje die molenaar wil worden. Je loopt door een getekend Hollands dorp en polder naar een oude windmolen, pakt spullen op en springt over plassen en kippen. Kleurrijke platformgame met grote knoppen voor tablet en toetsenbord.">
+  <!-- Install as an app on phones and tablets -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Molenaar">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -44,5 +52,13 @@
   <script src="js/levels/level3-prepare.js"></script>
   <script src="js/levels/level4-pump.js"></script>
   <script>Molen.boot();</script>
+  <script>
+    // Offline support (only over http/https, e.g. GitHub Pages; ignored elsewhere).
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () { /* play online only */ });
+      });
+    }
+  </script>
 </body>
 </html>
