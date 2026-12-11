@@ -28,4 +28,13 @@ window.Molen = window.Molen || {};
   // Small math helpers.
   M.clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   M.lerp = function (a, b, t) { return a + (b - a) * t; };
+
+  // Smallest difference between two angles, in (-PI, PI].
+  // So turning the long way round the circle also counts.
+  M.angleDiff = function (a, b) {
+    let d = (a - b) % (Math.PI * 2);
+    if (d > Math.PI) d -= Math.PI * 2;
+    if (d <= -Math.PI) d += Math.PI * 2;
+    return d;
+  };
 })(window.Molen);

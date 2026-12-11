@@ -141,9 +141,9 @@
         const I = M.input;
         const dir = (I.down('right') ? 1 : 0) - (I.down('left') ? 1 : 0);
         // right = clockwise on the compass
-        cap -= dir * TURN_SPEED * dt;
+        cap = WIND + M.angleDiff(cap - dir * TURN_SPEED * dt, WIND);
         wheelAngle += dir * 3 * dt;
-        if (Math.abs(cap - WIND) < 0.07) {
+        if (Math.abs(M.angleDiff(cap, WIND)) < 0.07) {
           cap = WIND;
           aligned = true;
           p.state = 'play';
@@ -246,7 +246,7 @@
       const r = big ? 84 : COMPASS.r;
       const cy = big ? COMPASS.y + 24 : COMPASS.y;
       let hint = 0;
-      if (big) hint = cap > WIND ? 1 : -1;
+      if (big) hint = M.angleDiff(cap, WIND) > 0 ? 1 : -1;
       D.compass(ctx, COMPASS.x - (big ? 10 : 0), cy, r, WIND, cap, aligned, t, hint);
       if (big) {
         ui.text(ctx, hint > 0 ? M.k('→', '▶') : M.k('←', '◀'), COMPASS.x - 10, cy - r - 34, { size: 30, color: '#ff9800', stroke: '#ffffff', strokeWidth: 5 });

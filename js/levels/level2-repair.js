@@ -10,14 +10,15 @@
   const SPEED_X = 210, SPEED_Y = 150;
 
   // Things lying around the yard. 'place' is used for hints.
+  // Nothing important sits in the bottom corners, where the touch buttons are.
   const PICKUPS = [
-    { type: 'plank', x: 330, y: 392, place: 'op het pad' },
-    { type: 'plank', x: 846, y: 404, place: 'achter de hooiberg' },
-    { type: 'plank', x: 104, y: 482, place: 'bij de kruiwagen' },
-    { type: 'plank', x: 700, y: 506, place: 'bij de sloot' },
-    { type: 'plank', x: 450, y: 498, place: 'in het gras' },
-    { type: 'plank', x: 905, y: 372, place: 'bij de boom' },
-    { type: 'cloth', x: 128, y: 384, place: 'bij het schuurtje' }
+    { type: 'plank', x: 520, y: 470, place: 'op het pad' },
+    { type: 'plank', x: 772, y: 404, place: 'achter de hooiberg' },
+    { type: 'plank', x: 500, y: 398, place: 'bij de kruiwagen' },
+    { type: 'plank', x: 690, y: 506, place: 'bij de sloot' },
+    { type: 'plank', x: 662, y: 372, place: 'naast de molen' },
+    { type: 'plank', x: 878, y: 372, place: 'bij de boom' },
+    { type: 'cloth', x: 272, y: 378, place: 'bij het schuurtje' }
   ];
 
   // Repairs, in order per spot. Needs: planks / cloth.
@@ -30,14 +31,14 @@
   // Spots where you can repair something.
   const SPOTS = [
     { x: MILL.x, y: 368, parts: ['stairs', 'door'], bubble: { x: MILL.x + 110, y: 296 } },
-    { x: 240, y: 470, parts: ['sail'], bubble: { x: 240, y: 404 } }
+    { x: 360, y: 470, parts: ['sail'], bubble: { x: 360, y: 404 } }
   ];
 
   // Areas you cannot walk through (ground plane rectangles).
   const BLOCKS = [
     { x1: 515, x2: 605, y1: 0, y2: 356 },  // mill base
     { x1: 20, x2: 216, y1: 0, y2: 370 },   // shed
-    { x1: 742, x2: 842, y1: 414, y2: 442 }, // haystack
+    { x1: 670, x2: 770, y1: 418, y2: 446 }, // haystack
     { x1: 892, x2: 928, y1: 0, y2: 362 }   // tree trunk
   ];
 
@@ -139,7 +140,7 @@
 
   function create(api) {
     const parts = new ui.Particles();
-    const p = { x: 380, y: 440, facing: 1, walk: 0, moving: false, state: 'play', timer: 0, workPart: null };
+    const p = { x: 560, y: 440, facing: 1, walk: 0, moving: false, state: 'play', timer: 0, workPart: null };
     const pickups = PICKUPS.map(function (d) { return Object.assign({ got: false }, d); });
     const fixed = { stairs: false, door: false, sail: false };
     const inv = { plank: 0, cloth: 0 };
@@ -304,7 +305,7 @@
         const d = Math.hypot(dx, dy);
         if (d < 4) {
           c.peck = 0.6 + Math.random();
-          c.tx = M.clamp(c.x + (Math.random() - 0.5) * 300, 240, 900);
+          c.tx = M.clamp(c.x + (Math.random() - 0.5) * 300, 290, 860);
           c.ty = M.clamp(c.y + (Math.random() - 0.5) * 100, 450, BOTTOM);
           return;
         }
@@ -430,7 +431,7 @@
       // repaired sail flying up to the hub
       if (flyT >= 0 && flyT < 1) {
         const e = 1 - Math.pow(1 - flyT, 3);
-        const startX = 240 + 100, startY = 464;
+        const startX = 360 + 100, startY = 464;
         const x = M.lerp(startX, HUB.x, e);
         const y = M.lerp(startY, HUB.y, e) - Math.sin(e * Math.PI) * 80;
         ctx.save();
@@ -473,10 +474,10 @@
 
       // depth-sorted objects
       const list = [];
-      list.push({ y: 430, fn: function () { drawHaystack(ctx, 792, 432); } });
+      list.push({ y: 436, fn: function () { drawHaystack(ctx, 720, 436); } });
       list.push({ y: 360, fn: function () { D.tree(ctx, 910, 362, 0.9); } });
-      list.push({ y: 470, fn: function () { drawWheelbarrow(ctx, 64, 478); } });
-      if (flyT < 0) list.push({ y: 468, fn: function () { drawFallenSail(ctx, 240, 470, !fixed.sail); } });
+      list.push({ y: 386, fn: function () { drawWheelbarrow(ctx, 470, 386); } });
+      if (flyT < 0) list.push({ y: 468, fn: function () { drawFallenSail(ctx, 360, 470, !fixed.sail); } });
       pickups.forEach(function (it) {
         if (it.got) return;
         list.push({ y: it.y, fn: function () {

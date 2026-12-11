@@ -14,7 +14,7 @@
   const TURN_SPEED = 0.75;
   const RAIN_TIME = 75;             // seconds of rain to survive
   const COMPASS = { x: M.W - 112, y: 172, r: 62 };
-  const GAUGE = { x: 22, y: 110, w: 44, h: 240 };
+  const GAUGE = { x: 22, y: 120, w: 44, h: 166 }; // kept above the touch buttons
 
   // Heavy showers (seconds since start).
   const SHOWERS = [[28, 38], [52, 60]];
@@ -47,12 +47,12 @@
 
     // How well the mill catches the wind: 1 = perfect, 0 = not at all.
     function efficiency() {
-      const d = Math.abs(cap - wind);
+      const d = Math.abs(M.angleDiff(cap, wind));
       if (d < 0.12) return 1;
       return Math.max(0, Math.cos(Math.min(Math.PI / 2, (d - 0.12) * 2.2)));
     }
 
-    function aligned() { return Math.abs(cap - wind) < 0.12; }
+    function aligned() { return Math.abs(M.angleDiff(cap, wind)) < 0.12; }
 
     function nearWheel() { return Math.abs(p.x - WHEEL_X) < 60; }
 
@@ -152,9 +152,9 @@
       if (p.state === 'turn') {
         const I = M.input;
         const dir = (I.down('right') ? 1 : 0) - (I.down('left') ? 1 : 0);
-        cap -= dir * TURN_SPEED * dt;
+        cap = M.angleDiff(cap - dir * TURN_SPEED * dt, 0);
         wheelAngle += dir * 3 * dt;
-        if (Math.abs(cap - wind) < 0.06 && Math.abs(windTarget - wind) < 0.01) {
+        if (Math.abs(M.angleDiff(cap, wind)) < 0.06 && Math.abs(windTarget - wind) < 0.01) {
           cap = wind;
           p.state = 'play';
           idle = 0;
@@ -314,7 +314,7 @@
       D.icon(ctx, 'star', 396, y, 36);
 
       // water gauge
-      ui.panel(ctx, GAUGE.x - 6, GAUGE.y - 6, GAUGE.w + 12, GAUGE.h + 12, { radius: 14, fill: 'rgba(255,253,245,0.92)', lineWidth: 3 });
+      ui.panel(ctx, GAUGE.x - 6, GAUGE.y - 34, GAUGE.w + 12, GAUGE.h + 40, { radius: 14, fill: 'rgba(255,253,245,0.92)', lineWidth: 3 });
       ctx.fillStyle = '#e6f4ff';
       ctx.fillRect(GAUGE.x, GAUGE.y, GAUGE.w, GAUGE.h);
       const fh = water * GAUGE.h;
@@ -325,13 +325,13 @@
       ctx.setLineDash([6, 5]);
       ctx.beginPath(); ctx.moveTo(GAUGE.x - 4, GAUGE.y + 4); ctx.lineTo(GAUGE.x + GAUGE.w + 4, GAUGE.y + 4); ctx.stroke();
       ctx.setLineDash([]);
-      ui.text(ctx, 'Water', GAUGE.x + GAUGE.w / 2, GAUGE.y + GAUGE.h + 22, { size: 16, color: '#fff', stroke: 'rgba(0,0,0,0.4)', strokeWidth: 4 });
+      ui.text(ctx, 'Water', GAUGE.x + GAUGE.w / 2, GAUGE.y - 18, { size: 16, color: '#2c3e75' });
 
       // compass and pump status
       const big = p.state === 'turn';
       const r = big ? 84 : COMPASS.r;
       const cx = COMPASS.x - (big ? 10 : 0), cy = big ? COMPASS.y + 24 : COMPASS.y;
-      const turnHint = big && !aligned() ? (cap > wind ? 1 : -1) : 0;
+      const turnHint = big && !aligned() ? (M.angleDiff(cap, wind) > 0 ? 1 : -1) : 0;
       if (flash > 0 && Math.floor(flash * 4) % 2 === 0) {
         D.circle(ctx, cx, cy, r + 10, 'rgba(255,152,0,0.6)');
       }
