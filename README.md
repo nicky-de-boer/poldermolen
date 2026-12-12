@@ -32,10 +32,10 @@ De hoofdstukken gaan één voor één open.
 
 **Hoofdstuk 2: De Zaagmolen**
 
-1. **Naar het bos** (klaar): pak de bijl, loop naar het bos en kap de vier bomen met een rood lint.
-2. **Hout naar de molen** (komt nog): rij de stammen met de tractor en aanhanger naar de molen.
-3. **Stammen klaarleggen** (komt nog): leg de stammen op de juiste plek in de molen.
-4. **Planken zagen** (komt nog): houd de molen in de wind en stapel de planken op.
+1. **Naar het bos**: pak de bijl, loop naar het bos en kap de vier bomen met een rood lint.
+2. **Hout naar de molen**: rij de stammen met de tractor en aanhanger naar de molen. Rij rustig over hobbels (anders valt er een stam af), wacht op overstekende schapen en neem de smalle brug langzaam.
+3. **Stammen klaarleggen**: rol de stammen naar de helling, draai ze met de lier omhoog en leg elke stam op de plek met dezelfde kleur op de zaagslede.
+4. **Planken zagen**: zet de molen bij het kruirad in de wind, breng elke nieuwe plank naar de stapel en maak een stapel van 12 planken.
 
 **Hoofdstuk 3: De Korenmolen** (komt nog): zaaien, oogsten met de zeis, malen tot meel en speculaas bakken.
 

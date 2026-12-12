@@ -159,7 +159,7 @@
     } else if (!M.getLevel(chapter.id, n + 1) && n < chapter.levels.length) {
       extra = 'Level ' + (n + 1) + ' komt binnenkort!';
     }
-    if (extra) ui.textBlock(ctx, extra, M.W / 2, 258 + th + 8, 520, { size: 22, color: '#8a6d1e' });
+    if (extra) ui.textBlock(ctx, extra, M.W / 2, 258 + th + 8, 560, { size: 21, color: '#8a6d1e' });
     if (doneT > 0.6) menu.draw(ctx);
     ctx.restore();
   }

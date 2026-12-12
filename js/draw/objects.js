@@ -187,6 +187,65 @@
     ctx.restore();
   };
 
+  // Woolly sheep, (x, y) = feet center. s = scale.
+  D.sheep = function (ctx, x, y, s, facing, t) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s * (facing || 1), s);
+    const step = Math.sin((t || 0) * 9) * 3;
+    ctx.fillStyle = '#3a3a3a';
+    ctx.fillRect(-20 + step, -16, 6, 16);
+    ctx.fillRect(-8 - step, -16, 6, 16);
+    ctx.fillRect(8 + step, -16, 6, 16);
+    ctx.fillRect(18 - step, -16, 6, 16);
+    [[-18, -30], [-4, -36], [10, -34], [20, -28], [-10, -22], [6, -22]].forEach(function (c) {
+      D.circle(ctx, c[0], c[1], 14, '#fbfbf5');
+    });
+    ctx.strokeStyle = '#d8d8cc';
+    ctx.lineWidth = 2;
+    D.circle(ctx, -4, -30, 22);
+    ctx.stroke();
+    D.ellipse(ctx, 34, -34, 10, 13, '#3a3a3a');
+    D.ellipse(ctx, 27, -44, 6, 3, '#3a3a3a');
+    D.circle(ctx, 37, -37, 2.5, '#ffffff');
+    ctx.restore();
+  };
+
+  // Sign with a picture: kind 'bump' (hobbel), 'sheep', 'slow'. (x, y) = foot of the pole.
+  D.roadSign = function (ctx, x, y, kind, t) {
+    ctx.fillStyle = '#9e9e9e';
+    ctx.fillRect(x - 3, y - 110, 6, 110);
+    ctx.save();
+    ctx.translate(x, y - 130);
+    if (kind === 'slow') {
+      D.circle(ctx, 0, 0, 30, '#ffffff');
+      ctx.strokeStyle = '#e53935';
+      ctx.lineWidth = 7;
+      ctx.stroke();
+      ctx.fillStyle = '#222';
+      ctx.font = M.font(15);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Rustig', 0, 1);
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(0, -32); ctx.lineTo(32, 24); ctx.lineTo(-32, 24);
+      ctx.closePath();
+      ctx.lineJoin = 'round';
+      fillStroke(ctx, '#ffffff', '#e53935', 7);
+      if (kind === 'sheep') {
+        D.sheep(ctx, -3, 16, 0.42, 1, 0);
+      } else {
+        ctx.fillStyle = '#222';
+        ctx.beginPath();
+        ctx.moveTo(-18, 14); ctx.quadraticCurveTo(-9, -2, 0, 14); ctx.quadraticCurveTo(9, -2, 18, 14);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  };
+
   // ---------- icons ----------
 
   D.icons.axe = function (ctx) {
@@ -202,6 +261,20 @@
   D.icons.log = function (ctx) {
     ctx.rotate(-0.25);
     D.log(ctx, 0, 12, 44, 11);
+  };
+
+  // Winch drum with a crank and rope.
+  D.icons.winch = function (ctx) {
+    ctx.fillStyle = '#6d4520';
+    ctx.fillRect(-20, -6, 6, 28);
+    ctx.fillRect(14, -6, 6, 28);
+    D.circle(ctx, 0, 0, 13, '#9a6b3f');
+    ctx.strokeStyle = '#424242';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(12, -16); ctx.lineTo(20, -12); ctx.stroke();
+    ctx.strokeStyle = '#c9a66b';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-6, -12); ctx.lineTo(-20, -24); ctx.stroke();
   };
 
   D.icons.tree = function (ctx) {

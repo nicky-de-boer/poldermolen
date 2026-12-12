@@ -32,6 +32,10 @@
     fix: function () { tone(220, 0.06, 'square', 0.06); tone(220, 0.06, 'square', 0.06, 0.12); tone(880, 0.2, 'triangle', 0.12, 0.24); },
     chop: function () { tone(180, 0.08, 'square', 0.08, 0, 90); tone(900, 0.04, 'triangle', 0.05, 0.02); },
     timber: function () { tone(500, 0.6, 'sawtooth', 0.05, 0, 90); tone(70, 0.4, 'sine', 0.16, 0.55); },
+    baa: function () { tone(330, 0.45, 'sawtooth', 0.05, 0, 300); tone(300, 0.3, 'sawtooth', 0.04, 0.12, 260); },
+    honk: function () { tone(392, 0.18, 'square', 0.07); tone(392, 0.25, 'square', 0.07, 0.24); },
+    thud: function () { tone(110, 0.25, 'sine', 0.18, 0, 50); },
+    saw: function () { tone(700, 0.12, 'sawtooth', 0.03, 0, 900); tone(900, 0.12, 'sawtooth', 0.03, 0.13, 700); },
     win: function () {
       [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.28, 'triangle', 0.13, i * 0.13); });
     }

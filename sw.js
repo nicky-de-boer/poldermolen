@@ -1,7 +1,7 @@
 // Service worker: keeps a copy of every game file so the app also works offline.
 // IMPORTANT: change VERSION whenever you publish a new version of the game,
 // so phones download the new files.
-const VERSION = 'molenaar-v2';
+const VERSION = 'molenaar-v3';
 
 const FILES = [
   './',
@@ -29,6 +29,9 @@ const FILES = [
   'js/levels/polder/3-prepare.js',
   'js/levels/polder/4-pump.js',
   'js/levels/zaag/1-forest.js',
+  'js/levels/zaag/2-tractor.js',
+  'js/levels/zaag/3-logs.js',
+  'js/levels/zaag/4-saw.js',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
