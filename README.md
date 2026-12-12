@@ -37,7 +37,12 @@ De hoofdstukken gaan één voor één open.
 3. **Stammen klaarleggen**: rol de stammen naar de helling, draai ze met de lier omhoog en leg elke stam op de plek met dezelfde kleur op de zaagslede.
 4. **Planken zagen**: zet de molen bij het kruirad in de wind, breng elke nieuwe plank naar de stapel en maak een stapel van 12 planken.
 
-**Hoofdstuk 3: De Korenmolen** (komt nog): zaaien, oogsten met de zeis, malen tot meel en speculaas bakken.
+**Hoofdstuk 3: De Korenmolen**
+
+1. **Zaaien**: zaai op vijf akkers, vul de gieter bij de pomp, geef de zaadjes water en jaag de kraaien weg door ernaartoe te lopen.
+2. **Oogsten**: maai het graan met de zeis, pak de schoven op (twee tegelijk) en breng alle 8 naar de kar.
+3. **Malen**: breng zakken graan naar de trechter (niet te vol, niet leeg), houd de molen in de wind en breng 6 zakken meel naar de zolder.
+4. **Speculaas bakken**: verzamel meel, boter, suiker en speculaaskruiden, kneed het deeg (om de beurt links en rechts), druk vormpjes in de speculaasplank en haal de koekjes uit de oven als ze mooi bruin zijn.
 
 **De Super Molen** (komt nog): vul je naam in, versier je molen en vier feest.
 
@@ -82,7 +87,8 @@ js/draw/base.js         basisvormen, lucht, wolken, heuvels
 js/draw/kid.js          het kind
 js/draw/mills.js        poldermolen, zaagmolen, korenmolen, windroos
 js/draw/nature.js       huizen, bomen, dieren
-js/draw/objects.js      bos, stammen, tractor, aanhanger
+js/draw/objects.js      bos, stammen, tractor, aanhanger, schapen
+js/draw/farm.js         akkers, kraaien, oogst, trechter, bakkerij
 js/draw/icons.js        pictogrammen en toetsen
 js/screens/start.js     startscherm (kies jongen of meisje)
 js/screens/chapters.js  kaart met de molens (hoofdstukken)
