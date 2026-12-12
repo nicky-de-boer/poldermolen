@@ -334,7 +334,7 @@
     return { update: update, draw: draw, debug: { p: p, chickens: chickens, items: items } };
   }
 
-  M.registerLevel(1, {
+  M.registerLevel('polder', 1, {
     title: 'Naar de molen',
     intro: [
       { icon: 'mill', text: 'Loop naar de oude molen.' },

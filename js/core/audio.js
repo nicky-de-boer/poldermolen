@@ -30,6 +30,8 @@
     cluck: function () { tone(900, 0.06, 'square', 0.05); tone(700, 0.08, 'square', 0.05, 0.08); },
     splash: function () { tone(500, 0.25, 'sine', 0.1, 0, 120); },
     fix: function () { tone(220, 0.06, 'square', 0.06); tone(220, 0.06, 'square', 0.06, 0.12); tone(880, 0.2, 'triangle', 0.12, 0.24); },
+    chop: function () { tone(180, 0.08, 'square', 0.08, 0, 90); tone(900, 0.04, 'triangle', 0.05, 0.02); },
+    timber: function () { tone(500, 0.6, 'sawtooth', 0.05, 0, 90); tone(70, 0.4, 'sine', 0.16, 0.55); },
     win: function () {
       [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.28, 'triangle', 0.13, i * 0.13); });
     }

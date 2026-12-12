@@ -13,14 +13,42 @@ window.Molen = window.Molen || {};
     return (weight || 'bold') + ' ' + size + 'px ' + M.FONT;
   };
 
-  // Level registry: each level file calls Molen.registerLevel(n, definition).
-  M.levels = [];
-  M.LEVEL_COUNT = 4;
-  M.LEVEL_NAMES = ['Naar de molen', 'Molen repareren', 'Molen klaarmaken', 'Water wegpompen'];
+  // Chapters, played in this order. Each has its own kind of mill.
+  // 'icons' are shown on the level cards.
+  M.CHAPTERS = [
+    {
+      id: 'polder', title: 'De Poldermolen', color: '#5aa0e6',
+      levels: ['Naar de molen', 'Molen repareren', 'Molen klaarmaken', 'Water wegpompen']
+    },
+    {
+      id: 'zaag', title: 'De Zaagmolen', color: '#8d6e4a',
+      levels: ['Naar het bos', 'Hout naar de molen', 'Stammen klaarleggen', 'Planken zagen'],
+      icons: ['axe', 'tractor', 'log', 'plank']
+    },
+    {
+      id: 'koren', title: 'De Korenmolen', color: '#e0a526',
+      levels: ['Zaaien', 'Oogsten', 'Malen', 'Speculaas bakken'],
+      icons: ['seed', 'wheat', 'flour', 'speculaas']
+    }
+  ];
+  // The final level, open once every chapter is done.
+  M.SUPER = { id: 'super', title: 'De Super Molen', levels: ['De Super Molen'] };
 
-  M.registerLevel = function (n, def) {
+  M.chapter = function (id) {
+    if (id === M.SUPER.id) return M.SUPER;
+    return M.CHAPTERS.find(function (c) { return c.id === id; });
+  };
+
+  // Level registry: each level file calls Molen.registerLevel(chapterId, n, definition).
+  M.levels = {};
+  M.registerLevel = function (chapterId, n, def) {
+    def.chapter = chapterId;
     def.number = n;
-    M.levels[n - 1] = def;
+    M.levels[chapterId] = M.levels[chapterId] || [];
+    M.levels[chapterId][n - 1] = def;
+  };
+  M.getLevel = function (chapterId, n) {
+    return (M.levels[chapterId] || [])[n - 1] || null;
   };
 
   M.screens = {};

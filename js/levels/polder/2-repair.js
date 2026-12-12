@@ -503,7 +503,7 @@
     return { update: update, draw: draw, debug: { p: p, inv: inv, fixed: fixed, pickups: pickups } };
   }
 
-  M.registerLevel(2, {
+  M.registerLevel('polder', 2, {
     title: 'Molen repareren',
     intro: [
       { icon: 'plank', text: 'Zoek planken en zeildoek op het erf.' },

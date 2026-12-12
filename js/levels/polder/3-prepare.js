@@ -337,7 +337,7 @@
     };
   }
 
-  M.registerLevel(3, {
+  M.registerLevel('polder', 3, {
     title: 'Molen klaarmaken',
     intro: [
       { icon: 'cloth', text: 'Leg de zeilen op de wieken.' },

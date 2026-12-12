@@ -1,7 +1,7 @@
 // Service worker: keeps a copy of every game file so the app also works offline.
 // IMPORTANT: change VERSION whenever you publish a new version of the game,
 // so phones download the new files.
-const VERSION = 'molenaar-v1';
+const VERSION = 'molenaar-v2';
 
 const FILES = [
   './',
@@ -12,16 +12,23 @@ const FILES = [
   'js/core/save.js',
   'js/core/audio.js',
   'js/core/input.js',
-  'js/core/draw.js',
+  'js/draw/base.js',
+  'js/draw/kid.js',
+  'js/draw/mills.js',
+  'js/draw/nature.js',
+  'js/draw/objects.js',
+  'js/draw/icons.js',
   'js/core/ui.js',
   'js/core/game.js',
   'js/screens/start.js',
+  'js/screens/chapters.js',
   'js/screens/levelselect.js',
   'js/screens/level.js',
-  'js/levels/level1-walk.js',
-  'js/levels/level2-repair.js',
-  'js/levels/level3-prepare.js',
-  'js/levels/level4-pump.js',
+  'js/levels/polder/1-walk.js',
+  'js/levels/polder/2-repair.js',
+  'js/levels/polder/3-prepare.js',
+  'js/levels/polder/4-pump.js',
+  'js/levels/zaag/1-forest.js',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
