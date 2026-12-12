@@ -64,7 +64,7 @@ Het spel is een installeerbare web-app (PWA): met een eigen icoon, op volledig s
 
 Dit werkt via GitHub Pages (https), niet als je `index.html` direct vanaf je computer opent.
 
-**Nieuwe versie publiceren?** Verhoog dan `VERSION` bovenin `sw.js` (bijv. `molenaar-v2`). Anders blijven telefoons de oude, opgeslagen versie gebruiken. Voeg je een bestand toe, zet het dan ook in de lijst `FILES` in `sw.js`.
+**Nieuwe versie publiceren?** Met internet haalt het spel altijd de nieuwste bestanden op; zonder internet speelt het de opgeslagen versie. Verhoog bij een nieuwe versie wel `VERSION` bovenin `sw.js` (bijv. `molenaar-v7`), dan wordt de offline kopie ververst en laadt een open spel zichzelf één keer opnieuw. Voeg je een bestand toe, zet het dan ook in de lijst `FILES` in `sw.js`.
 
 ## Publiceren via GitHub Pages
 

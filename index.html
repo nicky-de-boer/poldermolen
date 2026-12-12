@@ -75,8 +75,18 @@
   <script>
     // Offline support (only over http/https, e.g. GitHub Pages; ignored elsewhere).
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      // When a new version takes over, reload once so you see it straight away.
+      const hadController = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || reloaded) return;
+        reloaded = true;
+        window.location.reload();
+      });
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function () { /* play online only */ });
+        navigator.serviceWorker.register('sw.js').then(function (reg) {
+          reg.update();
+        }).catch(function () { /* play online only */ });
       });
     }
   </script>

@@ -1,7 +1,7 @@
 // Service worker: keeps a copy of every game file so the app also works offline.
 // IMPORTANT: change VERSION whenever you publish a new version of the game,
 // so phones download the new files.
-const VERSION = 'molenaar-v5';
+const VERSION = 'molenaar-v6';
 
 const FILES = [
   './',
@@ -65,14 +65,20 @@ self.addEventListener('activate', function (event) {
   );
 });
 
-// Serve from the saved copy first; fall back to the network.
+// Online: always fetch the newest file (and keep a copy). Offline: use the saved copy.
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).catch(function () {
+    fetch(req, { cache: 'no-cache' }).then(function (res) {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(VERSION).then(function (cache) { cache.put(req, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+        if (hit) return hit;
         // offline and not saved: show the game page for page loads
         if (req.mode === 'navigate') return caches.match('index.html');
         throw new Error('offline');
