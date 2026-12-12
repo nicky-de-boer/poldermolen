@@ -34,6 +34,22 @@ window.Molen = window.Molen || {};
   // The final level, open once every chapter is done.
   M.SUPER = { id: 'super', title: 'De Super Molen', levels: ['De Super Molen'] };
 
+  // Colours you can pick for the Super Molen (cloth + matching text colour).
+  M.SUPER_COLORS = [
+    { name: 'wit', cloth: '#fcf5e2', text: '#c62828' },
+    { name: 'geel', cloth: '#ffd54f', text: '#b71c1c' },
+    { name: 'rood', cloth: '#e53935', text: '#ffffff' },
+    { name: 'roze', cloth: '#f48fb1', text: '#6a1b4d' },
+    { name: 'blauw', cloth: '#42a5f5', text: '#ffffff' },
+    { name: 'groen', cloth: '#66bb6a', text: '#ffffff' }
+  ];
+  // The chosen look of the Super Molen: { cloth, text, flag, flagText }.
+  M.superLook = function () {
+    const l = (M.save && M.save.data.superLook) || {};
+    const s = M.SUPER_COLORS[l.sail || 0], f = M.SUPER_COLORS[l.flag === undefined ? 2 : l.flag];
+    return { cloth: s.cloth, text: s.text, flag: f.cloth, flagText: f.text };
+  };
+
   M.chapter = function (id) {
     if (id === M.SUPER.id) return M.SUPER;
     return M.CHAPTERS.find(function (c) { return c.id === id; });

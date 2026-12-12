@@ -32,8 +32,10 @@
         ctx.fillStyle = '#7cc75a';
         ctx.fillRect(bx + 10, by + 170, 180, 40);
         const turning = open && (isSuper || M.save.doneCount(chapter.id) > 0);
+        const look = isSuper ? M.superLook() : {};
         D.chapterMill(ctx, chapter.id, 0, by + 182, 0.3, {
-          cloth: turning ? [1, 1, 1, 1] : [], angle: turning ? t * 1.4 : 0.3
+          cloth: turning ? [1, 1, 1, 1] : [], angle: turning ? t * 1.4 : 0.3,
+          sailText: isSuper && open ? M.save.data.name : '', clothColor: look.cloth, textColor: look.text
         });
         ctx.restore();
 

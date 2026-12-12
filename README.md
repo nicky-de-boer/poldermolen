@@ -44,7 +44,14 @@ De hoofdstukken gaan één voor één open.
 3. **Malen**: breng zakken graan naar de trechter (niet te vol, niet leeg), houd de molen in de wind en breng 6 zakken meel naar de zolder.
 4. **Speculaas bakken**: verzamel meel, boter, suiker en speculaaskruiden, kneed het deeg (om de beurt links en rechts), druk vormpjes in de speculaasplank en haal de koekjes uit de oven als ze mooi bruin zijn.
 
-**De Super Molen** (komt nog): vul je naam in, versier je molen en vier feest.
+**De Super Molen** (eindlevel, open na alle drie de hoofdstukken)
+
+Vul eerst je naam in met de grote letterknoppen (of typ hem op een toetsenbord). Je naam komt op de wieken en op een vlag. Daarna:
+
+1. **Versieren**: kies de kleur van de wieken en van de vlag.
+2. **Ererondje**: loop langs de poldermolen, de zaagmolen en de korenmolen naar jouw Super Molen.
+3. **Diploma**: een molenaarsdiploma met je naam en de datum van vandaag.
+4. **Vuurwerk**: een vuurwerkshow boven je molen (druk op spatie voor extra vuurpijlen).
 
 Er is geen "game over": gaat er iets mis, dan krijg je een hint en probeer je het gewoon opnieuw. Komt in level 4 het water te hoog, dan zakt het weer een stuk en duurt de regen iets langer.
 
@@ -89,10 +96,12 @@ js/draw/mills.js        poldermolen, zaagmolen, korenmolen, windroos
 js/draw/nature.js       huizen, bomen, dieren
 js/draw/objects.js      bos, stammen, tractor, aanhanger, schapen
 js/draw/farm.js         akkers, kraaien, oogst, trechter, bakkerij
+js/draw/party.js        vlag, vlaggetjes en vuurwerk
 js/draw/icons.js        pictogrammen en toetsen
 js/screens/start.js     startscherm (kies jongen of meisje)
 js/screens/chapters.js  kaart met de molens (hoofdstukken)
 js/screens/levelselect.js  levels van een hoofdstuk
+js/screens/name.js      naam invullen voor de Super Molen
 js/screens/level.js     uitleg, spelen en "goed gedaan" per level
 js/levels/polder/       hoofdstuk 1: één bestand per level
 js/levels/zaag/         hoofdstuk 2

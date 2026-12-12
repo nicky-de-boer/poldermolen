@@ -36,6 +36,7 @@
     honk: function () { tone(392, 0.18, 'square', 0.07); tone(392, 0.25, 'square', 0.07, 0.24); },
     thud: function () { tone(110, 0.25, 'sine', 0.18, 0, 50); },
     saw: function () { tone(700, 0.12, 'sawtooth', 0.03, 0, 900); tone(900, 0.12, 'sawtooth', 0.03, 0.13, 700); },
+    pop: function () { tone(160 + Math.random() * 80, 0.35, 'sine', 0.12, 0, 50); tone(1200, 0.25, 'triangle', 0.03, 0.05, 2400); },
     win: function () {
       [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.28, 'triangle', 0.13, i * 0.13); });
     }
