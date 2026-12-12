@@ -1,6 +1,6 @@
 # Ik word molenaar! 🌬️
 
-Een vrolijke browsergame voor kinderen vanaf ongeveer 6 jaar. Je speelt een jongen of meisje die molenaar wil worden: je loopt naar de oude molen, repareert hem, maakt hem klaar om te draaien en houdt daarna de polder droog.
+Een vrolijke browsergame voor kinderen vanaf ongeveer 6 jaar. Je speelt een jongen of meisje die molenaar wil worden. In drie hoofdstukken leer je werken met een poldermolen, een zaagmolen en een korenmolen. Daarna wacht de Super Molen, met jouw naam op de wieken.
 
 Alle tekst in het spel is Nederlands. Alles wordt getekend met code (Canvas), dus er zijn geen afbeeldingen, frameworks of een build-stap nodig.
 
@@ -19,12 +19,27 @@ Open `index.html` in een browser (dubbelklikken is genoeg). Je voortgang wordt i
 
 In menu's kies je met de pijltjes en spatie, of je tikt gewoon op een knop.
 
-### Levels
+### Hoofdstukken
 
-1. **Naar de molen** (klaar): loop door het dorp en de polder, pak de sleutel, de hamer en het oliekannetje, en spring over plassen en kippen.
-2. **Molen repareren** (klaar): loop over het erf, verzamel planken en zeildoek en maak de trap, de deur en de gevallen wiek weer heel.
-3. **Molen klaarmaken** (klaar): leg de zeilen op de wieken, zet de kap bij het kruirad in de wind (de windroos en de windvaan helpen je) en haal de vang eraf.
-4. **Water wegpompen** (klaar): het regent en het water in de polder stijgt. Staat de molen in de wind, dan pompt hij het water weg. Draait de wind, dan zet je de molen bij het kruirad opnieuw goed. Houd het water onder de dijk tot de regen stopt.
+De hoofdstukken gaan één voor één open.
+
+**Hoofdstuk 1: De Poldermolen**
+
+1. **Naar de molen**: loop door het dorp en de polder, pak de sleutel, de hamer en het oliekannetje, en spring over plassen en kippen.
+2. **Molen repareren**: verzamel planken en zeildoek en maak de trap, de deur en de gevallen wiek weer heel.
+3. **Molen klaarmaken**: leg de zeilen op de wieken, zet de kap in de wind (de windroos en de windvaan helpen je) en haal de vang eraf.
+4. **Water wegpompen**: houd de molen in de wind en het water onder de dijk tot de regen stopt.
+
+**Hoofdstuk 2: De Zaagmolen**
+
+1. **Naar het bos**: pak de bijl, loop naar het bos en kap de vier bomen met een rood lint.
+2. **Hout naar de molen**: rij de stammen met de tractor en aanhanger naar de molen. Rij rustig over hobbels (anders valt er een stam af), wacht op overstekende schapen en neem de smalle brug langzaam.
+3. **Stammen klaarleggen**: rol de stammen naar de helling, draai ze met de lier omhoog en leg elke stam op de plek met dezelfde kleur op de zaagslede.
+4. **Planken zagen**: zet de molen bij het kruirad in de wind, breng elke nieuwe plank naar de stapel en maak een stapel van 12 planken.
+
+**Hoofdstuk 3: De Korenmolen** (komt nog): zaaien, oogsten met de zeis, malen tot meel en speculaas bakken.
+
+**De Super Molen** (komt nog): vul je naam in, versier je molen en vier feest.
 
 Er is geen "game over": gaat er iets mis, dan krijg je een hint en probeer je het gewoon opnieuw. Komt in level 4 het water te hoog, dan zakt het weer een stuk en duurt de regen iets langer.
 
@@ -57,33 +72,39 @@ manifest.webmanifest    app-gegevens: naam, icoon, volledig scherm
 sw.js                   service worker: spel offline beschikbaar
 icons/                  app-iconen
 css/style.css           layout en touch-knoppen
-js/core/config.js       gedeelde namespace (Molen) en constanten
+js/core/config.js       gedeelde namespace (Molen), hoofdstukken en constanten
 js/core/save.js         voortgang opslaan in localStorage
 js/core/audio.js        geluidjes via WebAudio
 js/core/input.js        toetsenbord, touch-knoppen en tikken
-js/core/draw.js         tekenfuncties: kind, molen, huizen, dieren, pictogrammen
 js/core/ui.js           teksten, knoppen, menu's, hints, confetti
 js/core/game.js         game loop, schalen van het canvas, schermwissels
+js/draw/base.js         basisvormen, lucht, wolken, heuvels
+js/draw/kid.js          het kind
+js/draw/mills.js        poldermolen, zaagmolen, korenmolen, windroos
+js/draw/nature.js       huizen, bomen, dieren
+js/draw/objects.js      bos, stammen, tractor, aanhanger
+js/draw/icons.js        pictogrammen en toetsen
 js/screens/start.js     startscherm (kies jongen of meisje)
-js/screens/levelselect.js  levelkaart
+js/screens/chapters.js  kaart met de molens (hoofdstukken)
+js/screens/levelselect.js  levels van een hoofdstuk
 js/screens/level.js     uitleg, spelen en "goed gedaan" per level
-js/levels/level1-walk.js   level 1: naar de molen
-js/levels/level2-repair.js level 2: molen repareren
-js/levels/level3-prepare.js level 3: molen klaarmaken
-js/levels/level4-pump.js   level 4: water wegpompen
+js/levels/polder/       hoofdstuk 1: één bestand per level
+js/levels/zaag/         hoofdstuk 2
+js/levels/koren/        hoofdstuk 3
+js/levels/super/        de Super Molen
 ```
 
 De scripts zijn gewone `<script>`-bestanden (geen ES-modules), zodat het spel ook werkt als je `index.html` direct vanaf je computer opent.
 
 ### Een level toevoegen
 
-Maak een bestand in `js/levels/`, laad het in `index.html` en registreer het:
+Maak een bestand in de map van het hoofdstuk, laad het in `index.html`, zet het in `FILES` in `sw.js` en registreer het:
 
 ```js
-Molen.registerLevel(2, {
-  title: 'Molen repareren',
-  intro: [{ icon: 'plank', text: 'Verzamel planken.' }],
-  doneText: 'De molen is weer heel!',
+Molen.registerLevel('zaag', 2, {
+  title: 'Hout naar de molen',
+  intro: [{ icon: 'tractor', text: 'Rij het hout naar de molen.' }],
+  doneText: 'Het hout is bij de molen!',
   create: function (api) {
     // api.complete(), api.hint(tekst), api.sound(naam), api.character
     return { update: function (dt) {}, draw: function (ctx) {} };

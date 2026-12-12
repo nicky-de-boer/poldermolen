@@ -65,7 +65,7 @@
               menu.focus = 0;
               return;
             }
-            M.setScreen(M.screens.levelselect);
+            M.setScreen(M.screens.chapters);
           }
         }
       ];

@@ -1,10 +1,11 @@
 // Runs one level: intro card -> play -> "well done" card.
 // A level definition looks like:
 //   { title, intro: [{ icon | keys, text }], doneText, create(api) -> { update(dt), draw(ctx) } }
+// Levels are registered per chapter: Molen.registerLevel('zaag', 1, {...}).
 (function (M) {
   const D = M.draw, ui = M.ui;
 
-  let def, inst, phase, menu, n, doneT;
+  let def, inst, phase, menu, n, doneT, chapter, chapterJustDone;
 
   // Touch buttons are only shown while actually playing.
   function showControls(on) {
@@ -17,28 +18,37 @@
     showControls(true);
   }
 
+  function toLevels() { M.setScreen(M.screens.levelselect, { chapter: chapter.id }); }
+
   function finish() {
     if (phase === 'done') return;
-    M.save.completeLevel(n);
+    const wasDone = M.save.chapterDone(chapter.id);
+    M.save.completeLevel(chapter.id, n);
+    chapterJustDone = !wasDone && M.save.chapterDone(chapter.id);
     ui.clearHint();
     phase = 'done';
     showControls(false);
     doneT = 0;
-    const next = M.levels[n];
+    const next = M.getLevel(chapter.id, n + 1);
     const buttons = [];
     if (next) {
       buttons.push({
-        x: M.W / 2 - 250, y: 372, w: 290, h: 70, color: '#43a047', label: 'Volgende level ▶', size: 28,
-        onPress: function () { M.setScreen(M.screens.level, { n: n + 1 }); }
+        x: M.W / 2 - 250, y: 380, w: 290, h: 70, color: '#43a047', label: 'Volgende level ▶', size: 28,
+        onPress: function () { M.setScreen(M.screens.level, { chapter: chapter.id, n: n + 1 }); }
       });
       buttons.push({
-        x: M.W / 2 + 60, y: 372, w: 190, h: 70, color: '#5aa0e6', label: 'Kaart', icon: 'home', size: 28,
-        onPress: function () { M.setScreen(M.screens.levelselect); }
+        x: M.W / 2 + 60, y: 380, w: 190, h: 70, color: '#5aa0e6', label: 'Kaart', icon: 'home', size: 28,
+        onPress: toLevels
+      });
+    } else if (n >= chapter.levels.length) {
+      buttons.push({
+        x: M.W / 2 - 170, y: 380, w: 340, h: 70, color: '#43a047', label: 'Naar de molens ▶', size: 28,
+        onPress: function () { M.setScreen(M.screens.chapters, { chapter: chapter.id }); }
       });
     } else {
       buttons.push({
-        x: M.W / 2 - 150, y: 372, w: 300, h: 70, color: '#43a047', label: 'Naar de kaart', size: 28,
-        onPress: function () { M.setScreen(M.screens.levelselect); }
+        x: M.W / 2 - 150, y: 380, w: 300, h: 70, color: '#43a047', label: 'Naar de kaart', size: 28,
+        onPress: toLevels
       });
     }
     menu = new ui.Menu(buttons, 0);
@@ -50,7 +60,8 @@
 
     enter: function (params) {
       n = params.n;
-      def = M.levels[n - 1];
+      chapter = M.chapter(params.chapter || 'polder');
+      def = M.getLevel(chapter.id, n);
       phase = 'intro';
       const api = {
         character: M.save.data.character || 'girl',
@@ -70,7 +81,11 @@
     },
 
     update: function (dt) {
-      if (ui.homePressed()) { M.setScreen(M.screens.levelselect); return; }
+      if (ui.homePressed()) {
+        if (chapter.id === M.SUPER.id) M.setScreen(M.screens.chapters, { chapter: chapter.id });
+        else toLevels();
+        return;
+      }
       if (phase === 'intro') {
         menu.update(dt);
       } else if (phase === 'play') {
@@ -94,7 +109,8 @@
     ctx.fillStyle = 'rgba(20,50,90,0.45)';
     ctx.fillRect(0, 0, M.W, M.H);
     ui.panel(ctx, 140, 50, 680, 448);
-    ui.text(ctx, 'Level ' + n, M.W / 2, 92, { size: 26, color: '#8a6d1e' });
+    const label = chapter.id === M.SUPER.id ? 'Eindlevel' : chapter.title + ' · Level ' + n;
+    ui.text(ctx, label, M.W / 2, 92, { size: 26, color: '#8a6d1e' });
     ui.text(ctx, def.title, M.W / 2, 134, { size: 44, color: '#2c3e75' });
     // Each row is as tall as its (wrapped) text.
     let top = 168;
@@ -134,9 +150,16 @@
     }
     ui.text(ctx, 'Goed gedaan!', M.W / 2, 226, { size: 48, color: '#43a047', stroke: '#ffffff', strokeWidth: 6 });
     const th = ui.textBlock(ctx, def.doneText || '', M.W / 2, 258, 500, { size: 25, color: '#2b3445' });
-    if (!M.levels[n] && n < M.LEVEL_COUNT) {
-      ui.text(ctx, 'Level ' + (n + 1) + ' komt binnenkort!', M.W / 2, 258 + th + 12, { size: 22, color: '#8a6d1e' });
+    let extra = '';
+    if (chapterJustDone) {
+      const i = M.CHAPTERS.indexOf(chapter);
+      const nextCh = M.CHAPTERS[i + 1];
+      if (nextCh) extra = 'Hoofdstuk gehaald! ' + nextCh.title + ' gaat nu open.';
+      else if (i >= 0) extra = 'Alle molens gehaald! De Super Molen gaat open!';
+    } else if (!M.getLevel(chapter.id, n + 1) && n < chapter.levels.length) {
+      extra = 'Level ' + (n + 1) + ' komt binnenkort!';
     }
+    if (extra) ui.textBlock(ctx, extra, M.W / 2, 258 + th + 8, 560, { size: 21, color: '#8a6d1e' });
     if (doneT > 0.6) menu.draw(ctx);
     ctx.restore();
   }

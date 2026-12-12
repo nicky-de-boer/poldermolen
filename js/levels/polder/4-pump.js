@@ -425,7 +425,7 @@
     };
   }
 
-  M.registerLevel(4, {
+  M.registerLevel('polder', 4, {
     title: 'Water wegpompen',
     intro: [
       { icon: 'rain', text: 'Het regent. Het water in de polder stijgt!' },
