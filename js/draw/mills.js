@@ -143,7 +143,8 @@
   };
 
   // One sail (wiek) pointing up from the hub.
-  D.sail = function (ctx, broken, cloth, glow, text) {
+  // clothColor / textColor are optional (the Super Molen can be decorated).
+  D.sail = function (ctx, broken, cloth, glow, text, clothColor, textColor) {
     if (broken) {
       ctx.beginPath();
       ctx.moveTo(-5, 0);
@@ -180,7 +181,7 @@
     ctx.lineTo(23, -45);
     ctx.stroke();
     if (cloth) {
-      ctx.fillStyle = 'rgba(252,245,226,0.97)';
+      ctx.fillStyle = clothColor || 'rgba(252,245,226,0.97)';
       ctx.fillRect(7, -199, 32, 153);
       ctx.strokeStyle = 'rgba(170,150,110,0.6)';
       ctx.lineWidth = 1.5;
@@ -193,7 +194,7 @@
         ctx.save();
         ctx.translate(23, -122);
         ctx.rotate(-Math.PI / 2);
-        ctx.fillStyle = '#c62828';
+        ctx.fillStyle = textColor || '#c62828';
         ctx.font = M.font(Math.min(24, 260 / Math.max(4, text.length)));
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -375,7 +376,7 @@
     for (let i = 0; i < 4; i++) {
       ctx.save();
       ctx.rotate(i * Math.PI / 2);
-      D.sail(ctx, false, !!cloth[i], o.highlightSail === i, o.sailText);
+      D.sail(ctx, false, !!cloth[i], o.highlightSail === i, o.sailText, o.clothColor, o.textColor);
       ctx.restore();
     }
     D.circle(ctx, 0, 0, 13, '#3b2a1a');

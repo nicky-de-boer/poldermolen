@@ -153,7 +153,7 @@
     let extra = '';
     if (chapterJustDone) {
       const i = M.CHAPTERS.indexOf(chapter);
-      const nextCh = M.CHAPTERS[i + 1];
+      const nextCh = i >= 0 ? M.CHAPTERS[i + 1] : null;
       if (nextCh) extra = 'Hoofdstuk gehaald! ' + nextCh.title + ' gaat nu open.';
       else if (i >= 0) extra = 'Alle molens gehaald! De Super Molen gaat open!';
     } else if (!M.getLevel(chapter.id, n + 1) && n < chapter.levels.length) {
